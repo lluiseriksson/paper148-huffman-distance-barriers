@@ -127,19 +127,29 @@ def make_fig1() -> None:
     K_vals = np.array([2, 3, 4, 5, 6, 8, 10, 14, 16, 20, 28, 40, 60, 100, 160, 250])
     K_d2_max = []
     for K in K_vals:
-        xs = np.linspace(0.5, 6.0, 500)
-        vals = [min(2.0 * (1.0 - I_e0(int(K), 1.0 + x / K)),
-                    2.0 * (1.0 - I_s2_mod(int(K), 1.0 + x / K, 1))) for x in xs]
+        xs = np.linspace(1.0, 5.5, 900)
+        vals = [min(2.0 * (1.0 - I_e0(int(K), float(np.exp(x / K)))),
+                    2.0 * (1.0 - I_s2_mod(int(K), float(np.exp(x / K)), 1))) for x in xs]
         K_d2_max.append(K * max(vals))
     K_d2_max = np.array(K_d2_max)
 
-    asymp = 2.0 * np.pi * np.tanh(np.pi)
+    # Exact root x_* > pi of (x^2 - pi^2)*sinh(2x) = 2x*(x^2 + pi^2)
+    x_lo, x_hi = 3.15, 3.35
+    for _ in range(80):
+        xm = 0.5 * (x_lo + x_hi)
+        if (xm**2 - np.pi**2) * np.sinh(2.0 * xm) - 2.0 * xm * (xm**2 + np.pi**2) < 0.0:
+            x_lo = xm
+        else:
+            x_hi = xm
+    x_star = 0.5 * (x_lo + x_hi)
+    asymp = 4.0 * np.pi**2 * x_star * np.tanh(x_star) / (x_star**2 + np.pi**2)
+
     ax2.semilogx(K_vals, K_d2_max, "o-", color="#1f6feb", markersize=4.5, linewidth=1.8,
                  label=r"$K \cdot \sup_{R>1} \min(d^2_{\mathbf{e}_0}, d^2_{\mathbf{s}_2})$")
     ax2.axhline(2.0 * np.pi, color="#d93829", linestyle="--", linewidth=1.4,
                 label=r"Universal ceiling $2\pi \approx 6.2832$")
-    ax2.axhline(asymp, color="#2a7b4c", linestyle=":", linewidth=1.5,
-                label=r"Asymptotic $2\pi\tanh(\pi) \approx 6.2598$")
+    ax2.axhline(asymp, color="#2a7b4c", linestyle=":", linewidth=1.6,
+                label=rf"Exact asymptote $C_* = f_2(x_*) \approx {asymp:.4f}$")
     ax2.set_xlabel("$K$ (log scale)")
     ax2.set_ylabel(r"Normalized ceiling $K \cdot d_{\min}^2(R) / E$")
     ax2.set_title(r"(b) Universal $O(1/K)$ Minimax Distance Ceiling")
@@ -147,20 +157,21 @@ def make_fig1() -> None:
     ax2.grid(alpha=0.25, which="both", linestyle=":")
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92)
 
-    # Inset: Asymptotic scaled profiles vs x = K(R - 1)
+    # Inset: Asymptotic scaled profiles vs x = K log R
     ax_in = ax2.inset_axes([0.42, 0.27, 0.54, 0.40])
-    x_grid = np.linspace(0.2, 6.5, 250)
+    x_grid = np.linspace(0.2, 6.5, 300)
     f_e0 = 2.0 * x_grid * np.tanh(x_grid)
     f_s2 = 4.0 * np.pi**2 * x_grid * np.tanh(x_grid) / (x_grid**2 + np.pi**2)
-    ax_in.plot(x_grid, f_e0, color="#7b3294", lw=1.3, label=r"$2x\tanh x$ ($\mathbf{e}_0$)")
-    ax_in.plot(x_grid, f_s2, color="#e66101", lw=1.3, label=r"$\frac{4\pi^2 x\tanh x}{x^2+\pi^2}$ ($\mathbf{s}_2$)")
-    ax_in.axvline(np.pi, color="#555555", lw=0.9, ls="--")
-    ax_in.text(np.pi + 0.15, 1.3, r"$x=\pi$", fontsize=7.5, color="#333333")
-    ax_in.set_ylim(0, 10.5)
+    ax_in.plot(x_grid, f_e0, color="#7b3294", lw=1.3, label=r"$f_1(x)=2x\tanh x$ ($\mathbf{e}_0$)")
+    ax_in.plot(x_grid, f_s2, color="#e66101", lw=1.3, label=r"$f_2(x)=\frac{4\pi^2 x\tanh x}{x^2+\pi^2}$ ($\mathbf{s}_2$)")
+    ax_in.axvline(x_star, color="#2a7b4c", lw=0.9, ls=":")
+    ax_in.scatter([x_star], [asymp], color="#2a7b4c", s=22, zorder=5)
+    ax_in.text(x_star + 0.16, 1.3, rf"$x_* \approx {x_star:.3f}$", fontsize=7.5, color="#1d5b36")
+    ax_in.set_ylim(0, 10.8)
     ax_in.set_xlim(0.2, 6.5)
-    ax_in.set_xlabel(r"$x = K(R-1)$", fontsize=8)
+    ax_in.set_xlabel(r"$x = K \log R$", fontsize=8)
     ax_in.tick_params(labelsize=7.5)
-    ax_in.legend(loc="upper left", fontsize=7.0, frameon=True)
+    ax_in.legend(loc="upper left", fontsize=6.6, frameon=True)
 
     fig.tight_layout(pad=1.5)
     fig.savefig(OUT_DIR / "fig1_dipole_crossover_and_ceiling.png", bbox_inches="tight")

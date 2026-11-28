@@ -131,6 +131,16 @@ def cos_2pi_over_K_bracket(K: int) -> tuple[Fraction, Fraction]:
     return cos_bracket(t_lo, t_hi, terms=14)
 
 
+def exp_rational_lb(x: Fraction, terms: int = 30) -> Fraction:
+    """Certified rational lower bound on exp(x) for x >= 0 via truncated Taylor series."""
+    s = Fraction(1)
+    term = Fraction(1)
+    for n in range(1, terms):
+        term = term * x / n
+        s += term
+    return s
+
+
 def exp_rational_ub(x: Fraction, terms: int = 24) -> Fraction:
     """Certified rational upper bound on exp(x) for 0 <= x < terms/2."""
     s = Fraction(1)
@@ -761,26 +771,52 @@ def build_c05() -> dict[str, object]:
     assert quad_a_lb > 0 and quad_b_lb > 0
     assert quad_a_lb * 25 + quad_b_lb * 5 + quad_c_lb > 0
 
-    # Asymptotic constant 2*pi*tanh(pi) bracket
-    e_2pi_lo = Fraction(1)
-    term = Fraction(1)
-    x = 2 * PI_LO
-    for n in range(1, 30):
-        term = term * x / n
-        e_2pi_lo += term
+    # Naive crossing 2*pi*tanh(pi) bracket (strictly below true asymptotic C_*)
+    e_2pi_lo = exp_rational_lb(2 * PI_LO, terms=32)
     e_2pi_ub = exp_rational_ub(2 * PI_HI, terms=35)
-    tanh_lo = (e_2pi_lo - 1) / (e_2pi_lo + 1)
-    tanh_hi = (e_2pi_ub - 1) / (e_2pi_ub + 1)
-    asymp_lo = 2 * PI_LO * tanh_lo
-    asymp_hi = 2 * PI_HI * tanh_hi
-    assert Fraction(625, 100) < asymp_lo and asymp_hi < 2 * PI_HI
+    tanh_pi_lo = (e_2pi_lo - 1) / (e_2pi_lo + 1)
+    tanh_pi_ub = (e_2pi_ub - 1) / (e_2pi_ub + 1)
+    crossing_lo = 2 * PI_LO * tanh_pi_lo
+    crossing_hi = 2 * PI_HI * tanh_pi_ub
+    assert Fraction(6259, 1000) < crossing_lo and crossing_hi < Fraction(6260, 1000)
+
+    # True asymptotic limit C_* = f_2(x_*) at x_* in (3.208, 3.209), root of (x^2-pi^2)*sinh(2x) = 2x*(x^2+pi^2)
+    x_star_lo = Fraction(3208, 1000)
+    x_star_hi = Fraction(3209, 1000)
+    assert x_star_lo > PI_HI
+    e2_lo_ub = exp_rational_ub(2 * x_star_lo, terms=35)
+    e2_lo_lb = exp_rational_lb(2 * x_star_lo, terms=35)
+    e2_hi_lb = exp_rational_lb(2 * x_star_hi, terms=35)
+    e2_hi_ub = exp_rational_ub(2 * x_star_hi, terms=35)
+    lhs_ub_lo = (x_star_lo**2 - PI_LO**2) * (e2_lo_ub - Fraction(1) / e2_lo_ub) - 4 * x_star_lo * (x_star_lo**2 + PI_LO**2)
+    lhs_lb_hi = (x_star_hi**2 - PI_HI**2) * (e2_hi_lb - Fraction(1) / e2_hi_lb) - 4 * x_star_hi * (x_star_hi**2 + PI_HI**2)
+    assert lhs_ub_lo < 0 and lhs_lb_hi > 0
+
+    tanh_xlo_lb = (e2_lo_lb - 1) / (e2_lo_lb + 1)
+    tanh_xhi_ub = (e2_hi_ub - 1) / (e2_hi_ub + 1)
+    asymp_lo = 4 * (PI_LO**2) * x_star_hi / (x_star_hi**2 + PI_HI**2) * tanh_xlo_lb
+    asymp_hi = 4 * (PI_HI**2) * x_star_lo / (x_star_lo**2 + PI_LO**2) * tanh_xhi_ub
+    assert crossing_hi < asymp_lo
+    assert Fraction(6261, 1000) < asymp_lo and asymp_hi < Fraction(6262, 1000)
+    assert asymp_hi < 2 * PI_LO
+
+    # Uniform tail bound for x >= 13, ALL K >= 2: 8*pi^2*(1 + e^{-13})/13 < C_*
+    e_neg13_ub = Fraction(1) / exp_rational_lb(Fraction(13), terms=35)
+    tail_x13_ub = 8 * (PI_HI**2) * (1 + e_neg13_ub) / 13
+    assert tail_x13_ub < asymp_lo
+
     return {
         "id": "C05",
         "uniform_bound_C": "7",
         "all_k_ge_5_binom_lb_gt_40": _frac_summary(binom_lb),
         "all_k_ge_5_quad_at_5_lb": _frac_summary(quad_a_lb * 25 + quad_b_lb * 5 + quad_c_lb),
+        "crossing_lo": _frac_summary(crossing_lo),
+        "crossing_hi": _frac_summary(crossing_hi),
+        "x_star_lo": str(x_star_lo),
+        "x_star_hi": str(x_star_hi),
         "asymp_lo": _frac_summary(asymp_lo),
         "asymp_hi": _frac_summary(asymp_hi),
+        "tail_x13_ub": _frac_summary(tail_x13_ub),
         "checks": checks,
     }
 
@@ -1046,7 +1082,38 @@ def build_c13() -> dict[str, object]:
         assert N2 - N3 == s**6 + 20 * s**5 + 161 * s**4 + 666 * s**3 + 1501 * s**2 + 1800 * s + 976 > 0
         assert N2 - N4 == s**6 + 24 * s**5 + 236 * s**4 + 1208 * s**3 + 3356 * s**2 + 4704 * s + 2496 > 0
         assert N2 - N5 == s**6 + 24 * s**5 + 237 * s**4 + 1226 * s**3 + 3477 * s**2 + 5064 * s + 2896 > 0
-    return {"id": "C13", "u_sum_lo": str(u_sum_lo), "u_sum_hi": str(u_sum_hi), "R2_star_lo": str(r2_lo), "R2_star_hi": str(r2_hi), "I_sq_lo": str(y_lo), "I_sq_hi": str(y_hi)}
+    # Exact normalized derivative identities g1'(u) < 0 (all u > 1) and g2'(u) > 0 (all u >= 4, covering u >= u_*)
+    # Degree-7 numerators checked at 8 points u in {2..9} prove identical equality in Q[u]
+    for u_int in range(2, 10):
+        u = Fraction(u_int)
+        N1 = u * (u**2 + 1)**2
+        dN1 = (u**2 + 1)**2 + 4 * u**2 * (u**2 + 1)
+        num_dg1 = dN1 * (u**3 + 1) - 6 * u**2 * N1
+        assert num_dg1 == -(u - 1) * (u**2 + 1) * (u**4 + u**3 + 6 * u**2 + u + 1)
+
+        N2 = u**6 - 6 * u**5 + 12 * u**4 - 10 * u**3 + 12 * u**2 - 6 * u + 1
+        dN2 = 6 * u**5 - 30 * u**4 + 48 * u**3 - 30 * u**2 + 24 * u - 6
+        num_dg2 = dN2 * (u**3 + 1) - 6 * u**2 * N2
+        assert num_dg2 == 6 * (u - 1) * (u**6 - 3 * u**5 + 3 * u**4 - 10 * u**3 + 3 * u**2 - 3 * u + 1)
+
+    # Exact degree-6 shift u = 4 + s (s >= 0, covering [4, infty) > u_*) checked at 7 points s in {0..6}
+    for s_int in range(0, 7):
+        s = Fraction(s_int)
+        u = 4 + s
+        inner = u**6 - 3 * u**5 + 3 * u**4 - 10 * u**3 + 3 * u**2 - 3 * u + 1
+        shifted = s**6 + 21 * s**5 + 183 * s**4 + 838 * s**3 + 2091 * s**2 + 2613 * s + 1189
+        assert inner == shifted and shifted > 0
+
+    return {
+        "id": "C13",
+        "u_sum_lo": str(u_sum_lo),
+        "u_sum_hi": str(u_sum_hi),
+        "R2_star_lo": str(r2_lo),
+        "R2_star_hi": str(r2_hi),
+        "I_sq_lo": str(y_lo),
+        "I_sq_hi": str(y_hi),
+        "g1_g2_derivatives_verified": True,
+    }
 
 
 def build_c14() -> dict[str, object]:

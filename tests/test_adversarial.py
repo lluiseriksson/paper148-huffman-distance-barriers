@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "verification"))
 import verify_huffman_distances as v  # noqa: E402
 
 
-EXPECTED_MANIFEST_SHA256 = "2fb450482508fbebd054499d06685b7c9e2af0ea323208af622da8203eb2d9ae"
+EXPECTED_MANIFEST_SHA256 = "5d22c0012d4cc4d2314a12eb722bb82b97ea44f7eb7e2ebd4a0ac8544a0beff8"
 
 
 @pytest.fixture(scope="module")
@@ -153,7 +153,10 @@ def test_22_asymptotic_bridge_and_universal_ceiling(full_run):
     c05 = full_run["certificates"]["C05"]
     assert c04["y_34_gt_33"] is True
     assert Fraction(c04["K2_uc_lb"]) > Fraction(c04["two_pi_sq_ub"])
-    assert Fraction(625, 100) < Fraction(c05["asymp_lo"]) <= Fraction(c05["asymp_hi"]) < Fraction(629, 100)
+    assert Fraction(c05["x_star_lo"]) == Fraction(3208, 1000)
+    assert Fraction(6261, 1000) < Fraction(c05["asymp_lo"]) <= Fraction(c05["asymp_hi"]) < Fraction(6262, 1000)
+    assert Fraction(c05["crossing_hi"]) < Fraction(c05["asymp_lo"])
+    assert Fraction(c05["tail_x13_ub"]) < Fraction(c05["asymp_lo"])
 
 
 # ---------------------------------------------------------------------------
@@ -329,6 +332,7 @@ def test_53_k3_exact_crossing_minimal_polynomial(full_run):
     c13 = full_run["certificates"]["C13"]
     y_lo, y_hi = Fraction(c13["I_sq_lo"]), Fraction(c13["I_sq_hi"])
     assert 325 * y_lo**2 - 74 * y_lo + 1 < 0 < 325 * y_hi**2 - 74 * y_hi + 1
+    assert c13["g1_g2_derivatives_verified"] is True
 
 
 def test_54_55_k4_plastic_square_root_and_dominance():
