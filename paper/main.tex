@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\orb}{orb}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfy}{\mathbf{y}}
+\newcommand{\bfe}{\mathbf{e}}
+\newcommand{\bfs}{\mathbf{s}}
+\newcommand{\bfb}{\mathbf{b}}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\manifestsha}{\texttt{2fb4}\allowbreak\texttt{5048}\allowbreak\texttt{2508}\allowbreak\texttt{fbeb}\allowbreak\texttt{d054}\allowbreak\texttt{499d}\allowbreak\texttt{0668}\allowbreak\texttt{5b7c}\allowbreak\texttt{9e2a}\allowbreak\texttt{f0ea}\allowbreak\texttt{3232}\allowbreak\texttt{08af}\allowbreak\texttt{622d}\allowbreak\texttt{a820}\allowbreak\texttt{3eb2}\allowbreak\texttt{d9ae}}
+
+\title{\textbf{Exact Dipole Inner-Product Geometry, Sharp $K = 16$ Phase Transitions, Uniform-Sign Collapse, Odd-$K$ Cyclotomic Dichotomies, and Global Minimax Radii for Huffman Sequences}}
+
+\author{Lluis Eriksson\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, Lean~4 formal proofs, and exact rational/cyclotomic certificates: \url{https://github.com/lluiseriksson/paper148-huffman-distance-barriers} (tag \texttt{v1.0.0}). Manuscript and figures licensed under CC-BY-4.0; code, Lean~4 proofs, and tests under MIT.}}
+
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Huggins, \c{S}ahin, and Erkip~\cite{Huggins2026HuffmanDistances} (\texttt{arXiv:2611.34807v1}) recently characterized pairwise Euclidean distances between spectral factors sharing an aperiodic autocorrelation function (AACF) via ternary flip patterns $\bfs \in \{-1,0,1\}^K$, proving Dihedral invariance for Huffman codes $\cH$, asymptotic small-$R$ and even-$K$ large-$R$ lower bounds, and a numerical conjecture that the piecewise single-flip/alternating bound~\cite[Eq.~(16)]{Huggins2026HuffmanDistances} is globally tight for all even $K \le 14$ while breaking down at $K = 16$. Here we resolve the analytic, combinatorial, arithmetic, and global minimax structure of Huffman sequence distances via four self-contained theorems, backed by 20 constructive Lean~4.36.0 theorems (zero external imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero compiler warnings), 16 AST-audited zero-float exact-$\QQ$/cyclotomic SHA-256 certificates (\texttt{MANIFEST SHA-256}: \manifestsha), and 69 adversarial tests.
+\textbf{(1) Exact Dipole Law, Sharp $K=16$ Phase Transition, and Universal $O(1/K)$ Ceiling:} Via Cauchy residue calculus on $|z|=1$, we derive the closed-form dipole inner product $I_{\bfe_0-\bfe_m}(R)$ and its exact factored squared modulus, proving strict monotonicity in $1-\cos(2\pi m/K)$ ($m=1$ maximizes $|I_{\bfe_0-\bfe_m}(R)|$ for all $R>1, K\ge 2$). At the crossover root $R_0 > 1$ of $p_K(R) = R^{2K}-R^{2K-1}-4R^K-R+1$, we prove $|I_{\bfs_2}(R_0)| > |I_{\bfe_0}(R_0)| = |I_{\bfs_a}(R_0)|$ holds if and only if $u_{\mathrm{crit}}(R_0) > 1 - \cos(2\pi/K)$, which is false for every even $K \in \{2,4,\dots,14\}$ ($K=14$ ratio $0.9564 < 1$; $K=2$ exact tie) and true for every even $K \ge 16$ ($K=16$ ratio $1.0096 > 1$), bridged unconditionally to all $K \ge 34$. Combining $I_{\bfe_0}$ and $I_{\bfs_2}$ yields a non-asymptotic minimax ceiling $\sup_{R>1} d_{\min}^2(R) \le 7E/K$ for all $K \ge 2$ with exact asymptotic constant $\lim_{K\to\infty} K \sup_{R>1}\min(d^2_{\bfe_0},d^2_{\bfs_2}) = 2\pi \tanh(\pi) E < 2\pi E$.
+\textbf{(2) Universal Uniform-Sign Hamming-Weight Collapse:} By direct residue/Laurent coefficient extraction, every uniform-sign pattern $\bfs \in \{0,1\}^K$ or $\{0,-1\}^K$ of weight $w = \|\bfs\|_1$ has real inner product $I_{\bfs}(R) = E(R^{K-w}+R^{-(K-w)})/(R^K+R^{-K})$ independent of support, collapsing all $2(2^K-1)$ nonzero uniform-sign patterns onto $K$ rational curves, producing exact non-dihedral collisions (e.g.\ $(-1,-1,0,0)$ vs.\ $(-1,0,-1,0)$ at $K=4$ and a mixed-vs-uniform collision at $K=6$), and strictly tightening distinct-distance counts below Dihedral orbit counts.
+\textbf{(3) Odd-$K$ Arithmetic Dichotomy and Cyclotomic Galois Vanishing-DFT Bound:} Using irreducibility of cyclotomic polynomials $\Phi_d(X)$ over $\QQ$, we prove the sharp bound $m_0(\bfs) \le K/p_{\min}(K)$ for every nonzero balanced ternary pattern, with equality if and only if $\bfs$ has minimal period $p_{\min}(K)$. Consequently, as $R \to \infty$, $d_{\min}^2(R) = \Theta_K(R^{-2K/p_{\min}(K)})$ for composite $K$ (e.g.\ $\Theta(R^{-6})$ at $K=9$) versus $\Theta_K(R^{-2})$ for every odd prime $K = p \ge 3$, with closed-form constants for $K=3,5$ and twin-dipole $O(p^{-4}R^{-2})$ suppression for all odd primes $p \ge 5$.
+\textbf{(4) Exact Global Minimax Radii ($K=2,3,4$) and Phase Separation:} We prove unconditional global minimax optimality at $R_* = \varphi^2$ ($d_{\min}^2 = 8E/7$, $I=3E/7$) for $K=2$, at $R_*^2 + R_*^{-2} = (5+\sqrt{29})/2$ ($|I|^2 = (37+6\sqrt{29})E^2/325$) for $K=3$, and at $R_0 = \rho^2$ (plastic ratio squared) for $K=4$ via positive-coefficient polynomial dominance over all $D_K \times \ZZ_2$ orbits, and establish unbounded unphased-versus-phase-invariant separation on anti-palindromic patterns.
+\emph{Verification scope:} Finite algebraic identities, rational brackets, cyclotomic DFTs, and shifted polynomial dominance certificates are machine-checked constructively in Lean~4 and exact-$\QQ$ Python; complex contour integrals, cyclotomic irreducibility over $\QQ$, and asymptotic $K \to \infty$ / $K \ge 34$ bridges are proved analytically in the text.
+\end{abstract}
+
+\section{Introduction and Preliminaries}\label{sec:intro}
+
+Huffman sequences~\cite{Huffman1962} are finite-length complex sequences whose aperiodic autocorrelation function (AACF) vanishes at every nonzero lag except the extreme lags $\pm K$. Originally studied for radar pulse compression~\cite{Ackroyd1970,Ackroyd1972,OjedaTacconi1994} and shown to admit neither uniform-magnitude~\cite{WhiteHuntDresel1977} nor generic integer solutions~\cite{HuntAckroyd1980}, Huffman sequences have recently found renewed utility in noncoherent short-packet communication and integrated sensing and communication (ISAC)~\cite{WalkJungHassibi2017,WalkJungHassibi2019,HugginsSahin2024}.
+
+Following Huggins, \c{S}ahin, and Erkip~\cite{Huggins2026HuffmanDistances}, let $\bfx = [x_0, \dots, x_K]^T \in \CC^{K+1}$ have $z$-transform $X(z) = \sum_{k=0}^K x_k z^k$, energy $E = \|\bfx\|_2^2 > 0$, and AACF
+\begin{equation}\label{eq:ah}
+  A_H(z) = E(-\eta z^{-K} + 1 - \eta z^K), \qquad \eta := \frac{1}{R^K + R^{-K}}, \quad R > 1.
+\end{equation}
+The zeros of $A_H(z)$ lie uniformly on two conjugate-reciprocal circles of radii $R$ and $R^{-1}$, at $\alpha_k = R\phi^k$ and $1/\alpha_k^* = R^{-1}\phi^k$ where $\phi := e^{2\pi i/K}$ and $k \in [K] := \{0,1,\dots,K-1\}$. Starting from the minimum-phase spectral factor $X_0(z)$ (all zeros inside the unit circle), every spectral factor $X_i(z)$ of $A_H(z)$ with fixed global phase $\theta = \Arg(x_K^{(0)})$ is indexed by a binary flip vector $\bfb^{(i)} \in \ZZ_2^K$:
+\begin{equation}\label{eq:xi}
+  X_i(z) = X_0(z) \prod_{k : b_k^{(i)} = 1} B_k(z), \qquad B_k(z) := \frac{1}{R} \frac{z - R\phi^k}{z - R^{-1}\phi^k}.
+\end{equation}
+For any pair $\bfx_i, \bfx_j$ in the resulting Huffman code $\cH \subset \CC^{K+1}$, Huggins et al.~\cite[Eq.~(8), Prop.~1, Cor.~1]{Huggins2026HuffmanDistances} proved that their correlation $X_i(z)X_j^*(z^{-1}) = A_H(z) P_{\bfs}(z)$ and inner product $\langle \bfx_i, \bfx_j \rangle = I_{\bfs}(R)$ depend solely on the ternary signed flip pattern $\bfs := \bfb^{(i)} - \bfb^{(j)} \in \{-1,0,1\}^K$, where
+\begin{equation}\label{eq:ps}
+  P_{\bfs}(z) := \prod_{k : s_k = 1} B_k(z) \prod_{k : s_k = -1} B_k(z)^{-1},
+\end{equation}
+and the phase-invariant lower bound on minimum squared Euclidean distance across arbitrary global-phase assignments $\boldsymbol{\theta} = (\theta_0,\dots,\theta_{2^K-1})$~\cite[Eq.~(10)--(11)]{Huggins2026HuffmanDistances} is
+\begin{equation}\label{eq:dmin}
+  d_{\min}^2(R) := \min_{\bfs \in \{-1,0,1\}^K \setminus \{\mathbf{0}\}} \bigl(2E - 2|I_{\bfs}(R)|\bigr),
+  \qquad R_* := \arg\max_{R > 1} d_{\min}^2(R).
+\end{equation}
+Using $(K+1)$-point Parseval summation~\cite[Eq.~(3), (13)]{Huggins2026HuffmanDistances}, Huggins et al.\ established Dihedral invariance under $D_K$ (\cite[Prop.~3]{Huggins2026HuffmanDistances}), small-$R$ dominance of the single-flip patterns $\pm \bfe_k$ giving $I_{\bfe_0}(R) = E\eta(R^{K-1} + R^{-(K-1)})$ (\cite[Prop.~4]{Huggins2026HuffmanDistances}), and for even $K$ large-$R$ dominance of the alternating patterns $\pm \bfs_a = \pm[1,-1,\dots,1,-1]^T$ giving $|I_{\bfs_a}(R)| = E(1 - 4\eta)$ for $R \ge (2+\sqrt{3})^{1/K}$ (\cite[Prop.~5]{Huggins2026HuffmanDistances}). Equating these two curves produces the unique root $R_0 \in (1,3)$ of
+\begin{equation}\label{eq:pK}
+  p_K(R) := R^{2K} - R^{2K-1} - 4R^K - R + 1 = 0,
+\end{equation}
+prompting the conjecture~\cite[Sec.~IV-B]{Huggins2026HuffmanDistances} that the piecewise single-flip/alternating formula~\cite[Eq.~(16)]{Huggins2026HuffmanDistances} is exact for all even $K \le 14$, whereas numerical checks at $K = 16$ found the adjacent dipole $\bfs_2 = [1,-1,0,\dots,0]^T$ overtaking both patterns near $R_0$.
+
+\paragraph{Our Contributions.}
+Replacing the discrete $(K+1)$-point DFT sum of~\cite{Huggins2026HuffmanDistances} with direct Cauchy residue calculus on the unit circle $|z|=1$ unlocks exact closed-form rational and cyclotomic laws across every regime left open by~\cite{Huggins2026HuffmanDistances}:
+\begin{enumerate}
+  \item \textbf{Theorem~\ref{thm:dipole} (Section~\ref{sec:thm1}):} Exact closed-form dipole inner product $I_{\bfe_0-\bfe_m}(R)$, exact positivity factorization proving strict monotonicity in $1-\cos(2\pi m/K)$, sharp analytic resolution of the $K=14$ vs.\ $K=16$ phase transition at $R_0(K)$ (and all even $K \ge 16$), and a non-asymptotic universal $O(1/K)$ minimax ceiling $\sup_{R>1} d_{\min}^2(R) \le 7E/K$ with exact asymptotic limit $2\pi\tanh(\pi) E$.
+  \item \textbf{Theorem~\ref{thm:uniform} (Section~\ref{sec:thm2}):} Universal uniform-sign Hamming-weight collapse $I_{\bfs}(R) = E(R^{K-w}+R^{-(K-w)})/(R^K+R^{-K})$, exact general Cauchy-residue formula for arbitrary $\bfs \in \{-1,0,1\}^K$, non-dihedral collisions (including a $K=6$ mixed-vs-uniform collision), and strict distinct-distance tightening.
+  \item \textbf{Theorem~\ref{thm:oddK} (Section~\ref{sec:thm3}):} Complete odd-$K$ arithmetic dichotomy via cyclotomic Galois theory: $m_0(\bfs) \le K/p_{\min}(K)$ with equality iff $\bfs$ has minimal period $p_{\min}(K)$, proving $\Theta_K(R^{-2K/p_{\min}(K)})$ decay for composite $K$ vs.\ $\Theta_K(R^{-2})$ for every odd prime $K=p\ge 3$ with twin-dipole $O(p^{-4}R^{-2})$ suppression.
+  \item \textbf{Theorem~\ref{thm:minimax} (Section~\ref{sec:thm4}):} Unconditional global minimax optimality across all $D_K \times \ZZ_2$ orbits for $K=2,3,4$ ($R_* = \varphi^2$, $R_*^2+R_*^{-2}=(5+\sqrt{29})/2$, and $R_0=\rho^2$), plus exact separation between unphased and phase-invariant distance metrics.
+\end{enumerate}
+
+Throughout, we normalize without loss of generality by $E > 0$; every identity scales linearly in $E$, and $d^2/E$ is scale-free.
+
+\section{\texorpdfstring{Exact Dipole Inner-Product Law, Sharp $K=16$ Transition, and Universal $O(1/K)$ Ceiling}{Exact Dipole Inner-Product Law, Sharp K=16 Transition, and Universal O(1/K) Ceiling}}\label{sec:thm1}
+
+By Cauchy's integral formula, the constant term $c_0$ of the Laurent polynomial $X_i(z)X_j^*(z^{-1}) = A_H(z) P_{\bfs}(z)$ equals
+\begin{equation}\label{eq:cauchy-base}
+  I_{\bfs}(R) = \frac{1}{2\pi i} \oint_{|z|=1} A_H(z) P_{\bfs}(z) \frac{dz}{z}.
+\end{equation}
+Deforming the constant and $-\eta z^K$ terms inward (to poles in $|z| < 1$) and the $-\eta z^{-K}$ term outward (to poles in $|z| > 1$, avoiding the order-$(K+1)$ pole at $z=0$) yields closed forms directly.
+
+\begin{theorem}[Dipole Law, Sharp $K=16$ Phase Transition, and $O(1/K)$ Ceiling]\label{thm:dipole}
+Let $K \ge 2$, $R > 1$, $X := R^{2K}$, and $E > 0$.
+\begin{enumerate}
+  \item[(a)] \textbf{(Exact Dipole Formula and Monotonicity)} For every dipole $\bfs = \bfe_0 - \bfe_m$ ($1 \le m < K$) with $w := e^{2\pi i m/K}$ and $c := \cos(2\pi m/K)$,
+  \begin{equation}\label{eq:dipole-exact}
+    I_{\bfe_0-\bfe_m}(R) = E\,\frac{(X+1)(R^2 + w - 2) + 2(R^2-1)(w-1)}{(X+1)(R^2 w - 1)}.
+  \end{equation}
+  Setting $A := X(R^2-2)-R^2$ and $B := X + 2R^2 - 1$, one has $A+B = (X+1)(R^2-1)$, $AB + (X+1)^2 R^2 = 2(R^2-1)(R^2+X)(X-1) > 0$, and
+  \begin{align}\label{eq:dipole-modsq}
+    \frac{|I_{\bfe_0-\bfe_m}(R)|^2}{E^2}
+    &= \frac{(X+1)^2(R^2-1)^2 - 2AB(1-c)}{(X+1)^2\bigl((R^2-1)^2 + 2R^2(1-c)\bigr)} \nonumber\\
+    &= 1 - \frac{4(1-c)(R^2-1)(R^2+X)(X-1)}{(X+1)^2\bigl((R^2-1)^2 + 2R^2(1-c)\bigr)}.
+  \end{align}
+  Consequently, $|I_{\bfe_0-\bfe_m}(R)|$ is strictly decreasing in $1-c$, so the adjacent dipole $\bfs_2 := \bfe_0 - \bfe_1$ ($m=1$) uniquely maximizes $|I_{\bfe_0-\bfe_m}(R)|$ among all dipoles for every $R > 1$ and $K \ge 2$.
+  \item[(b)] \textbf{(Sharp $K = 16$ Refutation of the Even-$K$ Crossover Conjecture)} Let $K \ge 2$ be even and $R_0 \in (1,3)$ be the unique root of $p_K(R) = 0$ in~\eqref{eq:pK}, where $|I_{\bfe_0}(R_0)| = |I_{\bfs_a}(R_0)| = E(1 - 4\eta(R_0))$. With $y := R_0^K$,
+  \begin{equation}\label{eq:ucrit}
+    u_{\mathrm{crit}}(R_0) := \frac{2y(y-1)(R_0^2-1)^2}{(R_0^2-1)(R_0^2+y^2)(y+1) - 4R_0^2 y(y-1)},
+  \end{equation}
+  satisfies $|I_{\bfs_2}(R_0)| > |I_{\bfe_0}(R_0)|$ if and only if $u_{\mathrm{crit}}(R_0) > 1 - \cos(2\pi/K)$. This condition fails for all even $K \in \{2,4,6,8,10,12,14\}$ (exact tie at $K=2$; ratio $u_{\mathrm{crit}}/(1-\cos(2\pi/K)) \approx 0.9564 < 1$ at $K=14$) and holds strictly for \emph{every} even $K \ge 16$ (ratio $\approx 1.0096 > 1$ at $K=16$). Thus~\cite[Eq.~(16)]{Huggins2026HuffmanDistances} is strictly greater than the true phase-invariant bound~\eqref{eq:dmin} near $R_0$ for all even $K \ge 16$.
+  \item[(c)] \textbf{(Universal $O(1/K)$ Minimax Distance Ceiling)} For every $K \ge 2$ and every $R > 1$,
+  \begin{equation}\label{eq:minimax-ceiling}
+    d_{\min}^2(R) \le \min\bigl(d_{\bfe_0}^2(R),\, d_{\bfs_2}^2(R)\bigr) < \frac{7E}{K},
+  \end{equation}
+  with sharp asymptotic ceiling $\lim_{K\to\infty} K \sup_{R>1} \min\bigl(d_{\bfe_0}^2(R), d_{\bfs_2}^2(R)\bigr) = 2\pi \tanh(\pi) E \approx 6.25976 E < 2\pi E$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} For $\bfs = \bfe_0 - \bfe_m$, $P_{\bfs}(z) = \frac{(z-R)(z-R^{-1}w)}{(z-R^{-1})(z-Rw)}$ has simple poles at $z_{\mathrm{in}} = R^{-1}$ (inside $|z|=1$) and $z_{\mathrm{out}} = Rw$ (outside $|z|=1$), with residues
+\[
+  \alpha := \Res_{z=R^{-1}} P_{\bfs}(z) = -\frac{(R^2-1)(w-1)}{R(R^2 w - 1)},
+  \qquad
+  \beta := \Res_{z=Rw} P_{\bfs}(z) = \frac{R(R^2-1)w(w-1)}{R^2 w - 1}.
+\]
+Splitting~\eqref{eq:cauchy-base} via $A_H(z) = E(1 - \eta z^K - \eta z^{-K})$:
+(i) inside $|z|<1$, $P_{\bfs}(z)/z$ has poles at $0$ (residue $P_{\bfs}(0)=1$) and $R^{-1}$ (residue $R\alpha$), giving $1 + R\alpha = (R^2+w-2)/(R^2 w - 1)$;
+(ii) $z^{K-1}P_{\bfs}(z)$ is analytic at $0$ and has a single interior pole at $R^{-1}$, contributing $-\eta R^{1-K}\alpha = \eta R^{-K}(R^2-1)(w-1)/(R^2 w - 1)$;
+(iii) $z^{-K-1}P_{\bfs}(z) = O(z^{-K-1})$ as $z \to \infty$ has zero residue at $\infty$, so deforming $|z|=1$ outward picks up $-\Res_{z=Rw}\bigl(-\eta z^{-K-1}P_{\bfs}(z)\bigr) = \eta (Rw)^{-K-1}\beta = \eta R^{-K}(R^2-1)(w-1)/(R^2 w - 1)$ since $w^K = 1$. Since $\eta R^{-K} = (X+1)^{-1}$, summing the three pieces gives~\eqref{eq:dipole-exact}.
+
+Writing $w = c + is$ ($s^2 = 1 - c^2$), the numerator of~\eqref{eq:dipole-exact} is $(X+1)(R^2-1) + ((X+1)+2(R^2-1))(c+is-1)$ (equivalently $A + Bw$), whose squared modulus expands via $(X+1)(R^2-1) = A+B$ and $w + w^{-1} = 2c$ to $(X+1)^2(R^2-1)^2 - 2AB(1-c)$, while $|R^2 w - 1|^2 = (R^2-1)^2 + 2R^2(1-c)$. Subtracting from $1$ uses $AB + (X+1)^2 R^2 = 2(R^2-1)(R^2+X)(X-1) > 0$ (verified constructively in Lean~4, \texttt{thm02}), giving~\eqref{eq:dipole-modsq}. Since $(1-c)/((R^2-1)^2 + 2R^2(1-c))$ is strictly increasing in $1-c > 0$, $|I_{\bfe_0-\bfe_m}(R)|$ is strictly maximized at $m=1$ (\texttt{thm03}).
+
+\textbf{Part (b).} At $R_0 > 1$, $I_{\bfe_0}(R_0) = E(1 - 4y/(y^2+1))$, so $1 - I_{\bfe_0}(R_0)^2/E^2 = 8y(y-1)^2/(X+1)^2$. Equating the second equality in~\eqref{eq:dipole-modsq} with $1 - I_{\bfe_0}(R_0)^2/E^2$ cancels $(X+1)^2$ and $4(y-1)$, yielding the exact threshold $u_{\mathrm{crit}}(R_0)$ in~\eqref{eq:ucrit}. For $K=2$, $p_2(R) = (R+1)^2(R^2-3R+1)$ gives $u_{\mathrm{crit}}(R_0) = 2 = 1-\cos\pi$ (since $\bfs_2 = \bfs_a$). For $K \in \{4,6,8,10,12,14\}$ and $K \in \{16,18,\dots,32\}$, exact rational enclosures of $R_0$ and $\cos(2\pi/K)$ (Certificates \texttt{C02}--\texttt{C03}; Lean~4 \texttt{thm04} for $K=14,16$) establish failure for $K \le 14$ and strict exceedance for $16 \le K \le 32$. For all even $K \ge 34$: since $(1+c/K)^{K-1} < e^c/(1+c/K)$ with $c = 3.7$ and $c e^c < 4(34+c)$, we have $p_K(1+c/K) < 0$ and hence $R_0 > 1 + 3.7/K$ and $y = R_0^K > (1+3.7/34)^{34} > 33$. Meanwhile $1.15^{25}(0.15) > 4$ implies $p_K(1.15) > 0$, so $R_0 < 1.15$. Substituting $R_0 - 1 = 4R_0 y/(y^2 - R_0)$ into~\eqref{eq:ucrit} gives $u_{\mathrm{crit}}(R_0) = (R_0+1)^2(R_0-1)^2 / (2D_{\mathrm{ratio}})$ with
+\[
+  D_{\mathrm{ratio}} := R_0\left(1 + (R_0+1)\left[\frac{(y^2+R_0^2)(y+1)}{(y^2-R_0)(y-1)} - 1\right]\right) < 1.32,
+\]
+yielding $K^2 u_{\mathrm{crit}}(R_0) > 4 \cdot 3.7^2 / (2 \cdot 1.32) > 20.7 > 2\pi^2 > K^2(1-\cos(2\pi/K))$ (Certificate \texttt{C04}).
+
+\textbf{Part (c).} If $1 < R \le 1 + \pi/K$, then
+\[
+  \frac{d_{\bfe_0}^2(R)}{E} = 2\frac{(R-1)(R^{K-1}-R^{-K})}{R^K+R^{-K}} < 2\frac{R-1}{R} \le \frac{2\pi}{K+\pi} < \frac{2\pi}{K} < \frac{7}{K}.
+\]
+If $R \ge 1 + \pi/K$, AM--GM gives $(R^2-1)^2 + 2R^2 u_1 \ge 2\sqrt{2u_1}\, R(R^2-1)$ (Lean~4 \texttt{thm05}), where $u_1 := 1-\cos(2\pi/K)$ and $\sqrt{2u_1} = 2\sin(\pi/K) < 2\pi/K$. Using $(X-1)/(X+1) < 1$ and $(R^2+X)/(R(X+1)) < R^{-1} + R^{-(2K-1)}$, we obtain $1 - |I_{\bfs_2}(R)|^2/E^2 < \delta_K$, where
+\[
+  \delta_K := \frac{2\pi}{K}\left(\frac{K}{K+\pi} + \left(1+\frac{\pi}{K}\right)^{-(2K-1)}\right).
+\]
+For $K=2,3$, the trivial bound $d_{\min}^2 \le 2E < 7E/K$ holds; for $K=4$, Certificate~\texttt{C05} checks $2\delta_4/(1+\sqrt{1-\delta_4}) < 7/4$ directly. For every integer $K \ge 5$, binomial expansion $(1+\pi/K)^{2K-1} > 1 + \frac{9}{5}\pi + \frac{36}{25}\pi^2 + \frac{84}{125}\pi^3 > 40$ yields $(1+\pi/K)^{-(2K-1)} < \frac{1}{40}$ and $\delta_K < \frac{2\pi}{5+\pi} + \frac{2\pi}{200} < 0.81 < 1$. Hence $d_{\bfs_2}^2(R)/E \le 2\delta_K/(1+\sqrt{1-\delta_K}) = 2(1-\sqrt{1-\delta_K}) < 7/K$ holds iff $\delta_K < \frac{7}{K} - \frac{49}{4K^2}$; clearing $4K^2(K+\pi) > 0$ against $\frac{2\pi}{K}\bigl(\frac{K}{K+\pi}+\frac{1}{40}\bigr)$ reduces this to $(28 - \frac{41}{5}\pi)K^2 + (28\pi - \frac{\pi^2}{5} - 49)K - 49\pi > 0$, which holds for all $K \ge 5$ since both leading coefficients are positive and the value at $K=5$ exceeds $86$ (Certificate~\texttt{C05}). Finally, setting $R = 1 + x/K$ with $x > 0$ and letting $K \to \infty$ gives $K d_{\bfe_0}^2/E \to 2x\tanh x$ and $K d_{\bfs_2}^2/E \to \frac{4\pi^2 x\tanh x}{x^2+\pi^2}$, whose unique minimum-maximizing crossing is at $x = \pi$ with value $2\pi\tanh(\pi) E$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_dipole_crossover_and_ceiling.png}
+  \caption{(a)~Sharp $K=16$ phase transition of $u_{\mathrm{crit}}(R_0)/(1-\cos(2\pi/K))$ across even $K \in \{2,\dots,28\}$, showing $K=2$ exact tie, $K=4,\dots,14$ sub-threshold failure ($K=14$: $0.9564$), and $K \ge 16$ exceedance ($K=16$: $1.0096$). (b)~Normalized minimax distance ceiling $K \cdot \sup_{R>1}\min(d^2_{\bfe_0},d^2_{\bfs_2})/E$ converging to $2\pi\tanh(\pi) \approx 6.2598 < 2\pi$, with inset showing the scaled asymptotic crossover at $x = \pi$.}
+  \label{fig:thm1}
+\end{figure}
+
+\section{Universal Uniform-Sign Collapse and General Residue Formula}\label{sec:thm2}
+
+A striking consequence of replacing the Parseval DFT sum~\cite[Eq.~(13)]{Huggins2026HuffmanDistances} with residue calculus is that all $2^K$ uniform-sign flip patterns depend solely on their Hamming weight.
+
+\begin{theorem}[Uniform-Sign Collapse, General Residue Formula, and Tightened Distance Counts]\label{thm:uniform}
+Let $K \ge 2$, $R > 1$, and $E > 0$.
+\begin{enumerate}
+  \item[(a)] \textbf{(Universal Hamming-Weight Collapse)} For every uniform-sign pattern $\bfs \in \{0,1\}^K$ or $\bfs \in \{0,-1\}^K$ of Hamming weight $w := \|\bfs\|_1 \in \{0,1,\dots,K\}$,
+  \begin{equation}\label{eq:unif-collapse}
+    I_{\bfs}(R) = E\,\frac{R^{K-w} + R^{-(K-w)}}{R^K + R^{-K}},
+  \end{equation}
+  purely real and completely independent of the support of $\bfs$. Consequently, $I_{\bfs}(R)$ is strictly decreasing in $w$ for all $R > 1$, and all $2(2^K-1)$ nonzero uniform-sign patterns collapse onto $K$ distinct rational curves.
+  \item[(b)] \textbf{(General Cauchy-Residue Formula)} For arbitrary $\bfs \in \{-1,0,1\}^K$ with $S_\pm := \{k \in [K] : s_k = \pm 1\}$ and $w_\pm := |S_\pm|$, let $\alpha_m := \Res_{z=R^{-1}\phi^m} P_{\bfs}(z)$ ($m \in S_+$) and $\beta_n := \Res_{z=R\phi^n} P_{\bfs}(z)$ ($n \in S_-$). Then
+  \begin{equation}\label{eq:gen-res}
+    I_{\bfs}(R) = E\left[R^{w_+-w_-} + \frac{R^{2K}}{R^{2K}+1}\sum_{m \in S_+} R\phi^{-m}\alpha_m + \frac{1}{R^{2K}+1}\sum_{n \in S_-} R^{-1}\phi^{-n}\beta_n\right].
+  \end{equation}
+  \item[(c)] \textbf{(Non-Dihedral Collisions and Distinct-Distance Bound)} Let $O_K$ be the number of nonzero $D_K \times \ZZ_2$ orbits in $\{-1,0,1\}^K\setminus\{\mathbf{0}\}$ and $U_K$ be the number of uniform-sign orbits. Then the number of distinct nonzero distances in $\cH$ is at most $O_K - U_K + K$. Moreover, at $K = 4$ the non-dihedral orbits $(-1,-1,0,0)$ and $(-1,0,-1,0)$ collide identically ($w=2$), and at $K = 6$ the mixed-sign pattern $(-1,0,0,0,-1,1)$ collides identically with the weight-$5$ uniform pattern $(-1,-1,-1,-1,-1,0)$, yielding $I(R) = E R^5(R^2+1)/(R^{12}+1)$ and tightening the $K=6$ count to $44 < 45 < 51 < 364 = (3^6-1)/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Suppose $\bfs \in \{0,1\}^K$ with support $S := S_+$, $|S| = w$. Using $A_H(z) = -E\eta z^{-K}\prod_{k=0}^{K-1}(z - R\phi^k)(z - R^{-1}\phi^k)$ and $B_k(z) = R^{-1}(z-R\phi^k)/(z-R^{-1}\phi^k)$, the integrand numerator cancels all $(z-R^{-1}\phi^k)$ poles on $S$, leaving
+\[
+  A_H(z) P_{\bfs}(z) = -E\eta z^{-K} R^{-w} (z^K - R^K)\, Q_S(z),
+  \qquad Q_S(z) := \prod_{k \in S}(z - R\phi^k) \prod_{k \notin S}(z - R^{-1}\phi^k).
+\]
+Since $Q_S(z) = z^K + \sum_{j=1}^{K-1} q_j z^j + q_0$ is monic of degree $K$, the coefficient of $z^K$ in $(z^K - R^K)Q_S(z)$ is $q_0 - R^K$, independent of $q_1,\dots,q_{K-1}$. Because $\prod_{k=0}^{K-1}\phi^k = (-1)^{K-1}$, we have $q_0 = Q_S(0) = (-1)^K (-1)^{K-1} R^{w - (K-w)} = -R^{2w-K}$, so extracting the constant term yields
+\[
+  I_{\bfs}(R) = -E\eta R^{-w}(-R^{2w-K} - R^K) = E\eta(R^{w-K} + R^{K-w}) = E\,\frac{R^{K-w} + R^{-(K-w)}}{R^K + R^{-K}}.
+\]
+For $\bfs \in \{0,-1\}^K$, Hermitian symmetry $I_{-\bfs}(R) = I_{\bfs}(R)^*$ and reality of~\eqref{eq:unif-collapse} give the identical expression. Strict monotonicity in $w$ follows because $f(t) = R^t + R^{-t}$ is strictly increasing for $t \ge 0$ (verified for $K=4$ in Lean~4, \texttt{thm06}--\texttt{thm07}).
+
+\textbf{Part (b).} For general $\bfs$, $P_{\bfs}(z)$ has $P_{\bfs}(0) = R^{w_+-w_-}$, interior simple poles $\{R^{-1}\phi^m : m \in S_+\}$, and exterior simple poles $\{R\phi^n : n \in S_-\}$. Splitting $A_H(z) = E(1 - \eta z^K - \eta z^{-K})$ and evaluating the first two terms via interior residues and the third via exterior residues (using $z^{-K-1}P_{\bfs}(z) = O(z^{-K-1})$ at $\infty$ and $\phi^{K}=1$) yields~\eqref{eq:gen-res}, noting $1 - \eta R^{-K} = R^{2K}/(R^{2K}+1)$ and $\eta R^{-K} = (R^{2K}+1)^{-1}$.
+
+\textbf{Part (c).} Replacing all $U_K$ uniform-sign orbits by the $K$ distinct Hamming-weight curves $w \in \{1,\dots,K\}$ gives at most $O_K - U_K + K$ distinct distances (e.g.\ $40 \to 12 \to 11$ at $K=4$; $121 \to 21 \to 19$ at $K=5$; $364 \to 51 \to 45$ at $K=6$, Lean~4 \texttt{thm09}). Clearing denominators via $-\frac{R^{12}+1}{E} z^6 A_H(z) P_{\bfs}(z) = R^6 \prod_{k=0}^5 (z - R\phi^k)(z - R^{-1}\phi^k) P_{\bfs}(z)$ produces a polynomial of degree at most $12$ in $R$ whose $z^6$ coefficient is $-\frac{R^{12}+1}{E} I_{\bfs}(R)$. Explicit expansion in $\ZZ[\omega_6]$ ($\omega_6^2 = \omega_6 - 1$) confirms that $(-1,0,0,0,-1,1)$ and $(-1,-1,-1,-1,-1,0)$ share the identical $z^6$ coefficient $-R^5(R^2+1)$ (verified in Lean~4 \texttt{thm08} at $R=2,3$, and proved identically as a polynomial in $R$ by $13$-point exact interpolation in Certificate~\texttt{C07}), reducing the $K=6$ exact distinct count to $44$.
+\end{proof}
+
+\section{\texorpdfstring{Odd-$K$ Arithmetic Dichotomy and Cyclotomic Galois Bound}{Odd-K Arithmetic Dichotomy and Cyclotomic Galois Bound}}\label{sec:thm3}
+
+While Huggins et al.~\cite[Prop.~5]{Huggins2026HuffmanDistances} proved $d_{\min}^2(R) \to 8E\eta = \Theta(R^{-K})$ for \emph{even} $K$ via the alternating pattern $\bfs_a$, the odd-$K$ large-$R$ behavior was left open~\cite[Sec.~V]{Huggins2026HuffmanDistances}. We resolve it completely across all $K \ge 2$.
+
+For any balanced ternary pattern $\bfs \in \{-1,0,1\}^K \setminus \{\mathbf{0}\}$ ($\sum_{k=0}^{K-1} s_k = 0$), let $\widehat{\bfs}(m) := \sum_{k=0}^{K-1} s_k \phi^{km}$ ($m \in [K]$) be its DFT and define $m_0(\bfs) := \min\{m \ge 1 : \widehat{\bfs}(m) \neq 0\}$.
+
+\begin{theorem}[Cyclotomic Galois Vanishing-DFT Bound and Odd-$K$ Decay Dichotomy]\label{thm:oddK}
+Let $K \ge 2$ and let $p_{\min}(K)$ denote the smallest prime divisor of $K$.
+\begin{enumerate}
+  \item[(a)] \textbf{(Cyclotomic Galois Bound)} For every nonzero balanced pattern $\bfs \in \{-1,0,1\}^K \setminus \{\mathbf{0}\}$,
+  \begin{equation}\label{eq:galois-m0}
+    m_0(\bfs) \le \frac{K}{p_{\min}(K)},
+  \end{equation}
+  with equality $m_0(\bfs) = K/p_{\min}(K)$ attained \emph{if and only if} $\bfs$ is periodic with minimal period $p_{\min}(K)$ (i.e.\ $s_{k + p_{\min}(K)} = s_k$ for all $k \bmod K$).
+  \item[(b)] \textbf{(Large-$R$ Decay Dichotomy)} As $R \to \infty$, every balanced pattern satisfies
+  \begin{equation}\label{eq:largeR-expansion}
+    \frac{|I_{\bfs}(R)|}{E} = 1 - \frac{|\widehat{\bfs}(m_0(\bfs))|^2}{m_0(\bfs)^2} R^{-2 m_0(\bfs)} + O\bigl(R^{-(2m_0(\bfs)+1)}\bigr).
+  \end{equation}
+  Consequently, for every odd $K \ge 3$:
+  \begin{itemize}
+    \item If $K$ is \emph{composite} (so $p_{\min}(K) \le K/3$), $d_{\min}^2(R) = \Theta_K\bigl(R^{-2K/p_{\min}(K)}\bigr)$ (e.g.\ at $K=9$, $(1,-1,0)^3$ achieves $m_0 = 3$, $|\widehat{\bfs}(3)|^2 = 27$, and $d^2(R) = 6E R^{-6} + O(R^{-7})$).
+    \item If $K = p \ge 3$ is an \emph{odd prime}, every nonzero balanced pattern has $m_0(\bfs) = 1$, forcing $d_{\min}^2(R) = \Theta_p(R^{-2})$ with exact coefficient $2E\min_{\bfs}|\widehat{\bfs}(1)|^2$: at $p=3$, $\min|\widehat{\bfs}(1)|^2 = 3$; at $p=5$, the twin-dipole $(-1,0,1,-1,1)$ achieves $\min|\widehat{\bfs}(1)|^2 = 5 - 2\sqrt{5} \approx 0.5279$; and for every odd prime $p \ge 5$, the twin-dipole $\bfe_0 - \bfe_1 + \bfe_{(p-1)/2} - \bfe_{(p+1)/2}$ achieves fourth-order prime suppression
+    \[
+      |\widehat{\bfs}(1)|^2 = 16 \sin^2\!\left(\frac{\pi}{p}\right)\sin^2\!\left(\frac{\pi}{2p}\right) < \frac{4\pi^4}{p^4}.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Associate to $\bfs$ the integer polynomial $S(X) := \sum_{k=0}^{K-1} s_k X^k \in \ZZ[X]$, so $\widehat{\bfs}(m) = S(\phi^m)$. For any $m \in \{1,\dots,K-1\}$, write $g := \gcd(m, K)$, $m = g r$, $K = g q$ with $q \ge 2$ and $\gcd(r,q) = 1$. Since $\phi^g$ is a primitive $q$-th root of unity, its minimal polynomial over $\QQ$ is the $q$-th cyclotomic polynomial $\Phi_q(X)$, which is irreducible over $\QQ$~\cite[Ch.~13.6]{DummitFoote2004}. Because $\phi^m = (\phi^g)^r$ is a Galois conjugate of $\phi^g$ in $\operatorname{Gal}(\QQ(\phi^g)/\QQ) \cong (\ZZ/q\ZZ)^\times$, we obtain the exact equivalence
+\[
+  \widehat{\bfs}(m) = 0 \iff \Phi_q(X) \mid S(X) \iff S(\phi^g) = \widehat{\bfs}(\gcd(m,K)) = 0.
+\]
+For every $1 \le m < K$, $q = K/\gcd(m,K) > 1$ divides $K$, hence $q \ge p_{\min}(K)$ and $\gcd(m,K) \le K/p_{\min}(K)$ (Lean~4 \texttt{thm11}). If $m_0(\bfs) > K/p_{\min}(K)$, then $\widehat{\bfs}(\gcd(m,K)) = 0$ for all $1 \le m < K$, so $\widehat{\bfs}(m) = 0$ for all $m \in [K]$ (as $\widehat{\bfs}(0) = 0$), forcing $\bfs = \mathbf{0}$ by inverse DFT, a contradiction. Thus $m_0(\bfs) \le K/p_{\min}(K)$.
+
+When equality holds, $d := K/p_{\min}(K) = m_0(\bfs)$. If $d \nmid m$ ($1 \le m < K$), then $\gcd(m,K) \le d$ and $\gcd(m,K) \neq d$, so $\gcd(m,K) < m_0(\bfs)$, forcing $\widehat{\bfs}(m) = 0$. Hence $\widehat{\bfs}$ is supported solely on multiples $m = j d$ ($1 \le j < p_{\min}(K)$), and inverse DFT gives
+\[
+  s_{k + p_{\min}(K)} = \frac{1}{K}\sum_{j=1}^{p_{\min}(K)-1} \widehat{\bfs}(jd) \phi^{-jd(k+p_{\min}(K))} = s_k
+\]
+since $\phi^{d\, p_{\min}(K)} = \phi^K = 1$. Because $\widehat{\bfs}(d) \neq 0$ and $p_{\min}(K)$ is prime, $p_{\min}(K)$ is the minimal period. Conversely, any balanced nonzero pattern of period $p_{\min}(K)$ has $\widehat{\bfs}(m) = 0$ whenever $d \nmid m$, forcing $m_0(\bfs) = d$.
+
+\textbf{Part (b).} On $|z|=1$, $B_k(z) = -\phi^k z^{-1} (1 - R^{-1}\phi^{-k}z)/(1 - R^{-1}\phi^k z^{-1})$. Taking logarithms for large $R$, summing with weights $s_k$ (noting $\sum_{k=0}^{K-1} s_k = 0$ cancels the prefactor $z^{-\sum s_k} = 1$), and using $\widehat{\bfs}(-m) = \widehat{\bfs}(m)^*$,
+\[
+  P_{\bfs}(z) = e^{i\vartheta_0} \exp\!\left(\sum_{m \ge m_0} \frac{R^{-m}}{m}\bigl(\widehat{\bfs}(m)z^{-m} - \widehat{\bfs}(m)^* z^m\bigr)\right), \qquad \vartheta_0 \in \RR.
+\]
+Expanding to order $R^{-2m_0}$ and extracting the $z^0$ Laurent term in~\eqref{eq:cauchy-base} proves~\eqref{eq:largeR-expansion}; crucially, neither $m=K$ nor $-\eta z^{\pm K}$ disturbs the $R^{-2m_0}$ coefficient even when $K$ is even and $2m_0 = K$, because $\widehat{\bfs}(K) = \widehat{\bfs}(0) = 0$ vanishes by balance and $[z^{\mp K}]P_{\bfs}(z) = O(R^{-K})$ implies $-\eta [z^{\mp K}]P_{\bfs}(z) = O(R^{-2K})$. For composite odd $K$, period-$p_{\min}(K)$ balanced patterns exist because $p_{\min}(K) \ge 3$ allows $(1,-1,0,\dots,0)$ repeated $K/p_{\min}(K)$ times; at $K=9$, $(1,-1,0)^3$ satisfies $\widehat{\bfs}(0)=\widehat{\bfs}(1)=\widehat{\bfs}(2)=0$ and $|\widehat{\bfs}(3)|^2 = 27$ (Lean~4 \texttt{thm14}). For odd primes $K = p \ge 3$, $\gcd(m,p) = 1$ forces $m_0(\bfs) = 1$ (\texttt{thm12}), and the twin-dipole $\bfs_{\mathrm{twin}} = \bfe_0 - \bfe_1 + \bfe_{(p-1)/2} - \bfe_{(p+1)/2}$ has $\widehat{\bfs}_{\mathrm{twin}}(1) = (1 - \phi)(1 + \phi^{(p-1)/2}) = (1 - e^{2\pi i/p})(1 - e^{-\pi i/p})$, giving $|\widehat{\bfs}_{\mathrm{twin}}(1)|^2 = 16\sin^2(\pi/p)\sin^2(\pi/(2p)) < 4\pi^4/p^4$ (Lean~4 \texttt{thm13}, \texttt{thm15}; Certificates \texttt{C09}--\texttt{C11}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_uniform_collapse_and_odd_k_dichotomy.png}
+  \caption{(a)~Universal uniform-sign collapse for $K=4$, showing all $15$ nonzero uniform-sign patterns collapsing onto $w \in \{1,2,3,4\}$ (with exact DFT checks confirming the non-dihedral collision $(-1,-1,0,0) \equiv (-1,0,-1,0)$); inset compares $(3^K-1)/2$, $D_K \times \ZZ_2$ orbits, and exact distinct distance counts for $K=3,\dots,6$. (b)~Odd-$K$ large-$R$ decay dichotomy: odd primes $K=3,5,7$ obey $\Theta(R^{-2})$ with $O(p^{-4})$ twin-dipole suppression, while composite $K=9$ achieves $\Theta(R^{-6})$ via the period-3 pattern $(1,-1,0)^3$.}
+  \label{fig:thm23}
+\end{figure}
+
+\section{\texorpdfstring{Exact Global Minimax Radii ($K=2,3,4$) and Phase Separation}{Exact Global Minimax Radii (K=2,3,4) and Phase Separation}}\label{sec:thm4}
+
+Huggins et al.~\cite[Footnote~1]{Huggins2026HuffmanDistances} noted that $p_2(R)=0$ and $p_4(R)=0$ are solved by $R_0 = \varphi^2$ and $R_0 = \rho^2$ (golden and plastic ratios squared, paralleling Gonchar polynomials~\cite{Brauchart2012}), and conjectured global minimax optimality of $R_0$ for even $K \le 14$. Using our exact residue formulas across \emph{all} $D_K \times \ZZ_2$ orbits, we prove unconditional global minimax optimality for $K=2,3,4$ (including the first odd-$K$ exact minimax radius at $K=3$) and explain the separation between unphased and phase-invariant metrics.
+
+\begin{theorem}[Global Minimax Optimality for $K=2,3,4$ and Phase Separation]\label{thm:minimax}
+Let $E > 0$ and let $d_{\min}^2(R)$ be the phase-invariant bound~\eqref{eq:dmin}.
+\begin{enumerate}
+  \item[(a)] \textbf{($K = 2$ Global Minimax)} Across all $3$ nonzero $D_2 \times \ZZ_2$ orbits, $d_{\min}^2(R)$ is uniquely maximized globally at $R_* = \varphi^2 = (3+\sqrt{5})/2$ with exact rational optimum
+  \[
+    |I_{\bfe_0}(\varphi^2)| = |I_{\bfs_a}(\varphi^2)| = \frac{3E}{7}, \qquad d_{\min}^2(\varphi^2) = \frac{8E}{7}.
+  \]
+  \item[(b)] \textbf{($K = 3$ Global Minimax)} Across all $5$ nonzero $D_3 \times \ZZ_2$ orbits, $d_{\min}^2(R)$ is uniquely maximized globally at the unique real root $R_* > 1$ of $R^8 - 5R^6 + R^4 - 5R^2 + 1 = 0$, given explicitly by $R_*^2 + R_*^{-2} = (5+\sqrt{29})/2$, i.e.,
+  \[
+    R_* = \sqrt{\frac{5 + \sqrt{29} + \sqrt{38 + 10\sqrt{29}}}{4}} \approx 2.234339,
+  \]
+  where $|I_{\bfe_0}(R_*)|^2 = |I_{\bfe_0-\bfe_1}(R_*)|^2 = \frac{37 + 6\sqrt{29}}{325}E^2$ and $d_{\min}^2(R_*) = 2E\bigl(1 - \frac{\sqrt{481 + 78\sqrt{29}}}{65}\bigr) \approx 1.076388 E$.
+  \item[(c)] \textbf{($K = 4$ Global Minimax)} Across all $12$ nonzero $D_4 \times \ZZ_2$ orbits, $d_{\min}^2(R)$ is uniquely maximized globally at $R_* = R_0 = \rho^2 \approx 1.754878$ (the unique positive root of $R^3 - 2R^2 + R - 1 = 0$, where $\rho^3 = \rho + 1$), with $|I_{\bfe_0}(R_0)| = |I_{\bfs_a}(R_0)| \approx 0.582871 E$ and $d_{\min}^2(R_0) \approx 0.834259 E$.
+  \item[(d)] \textbf{(Real vs.\ Complex Inner Products and Metric Separation)} If $\bfs$ is uniform-sign or palindromic under some reflection $\sigma \in D_K$ ($\sigma\bfs = \bfs$), then $\ImPart I_{\bfs}(R) = 0$ identically. By contrast, anti-palindromic patterns ($\sigma\bfs = -\bfs$) can sustain $\ImPart I_{\bfs}(R) \neq 0$: for $K=4$ and $\bfs = (-1,0,0,1)$,
+  \[
+    I_{(-1,0,0,1)}(R) = E\,\frac{2R^4 - i(R^2-1)^2(R^4-1)}{R^8 + 1},
+  \]
+  so as $R \to \infty$ the phase-invariant distance vanishes ($O(R^{-2})$) while the unphased Euclidean distance $2E - 2\RePart I_{\bfs}(R) \to 2E$ (already exceeding $7.96\times$ separation at $R=4$). Similarly, for $K=3$ under a fixed global phase, $\RePart I_{\bfe_0-\bfe_1}(R) \to -E/2 < 0$ gives $d^2 \to 3E$ while $d_{\min}^2(R) \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} The $3$ orbits for $K=2$ are $\bfe_0$, $\bfs_a = (1,-1)$, and $\bfone_2 = (1,1)$, with $I_{\bfe_0} = E\frac{R(R^2+1)}{R^4+1}$, $I_{\bfs_a} = -E\frac{R^4-4R^2+1}{R^4+1}$, and $I_{\bfone_2} = E\frac{2R^2}{R^4+1} < I_{\bfe_0}(R)$ for all $R > 1$. Direct polynomial factorization (Lean~4 \texttt{thm16}) gives
+\begin{align*}
+  7R(R^2+1) - 3(R^4+1) &= -(R^2-3R+1)(3R^2+2R+3), \\
+  7(R^4-4R^2+1) - 3(R^4+1) &= 4(R^2-3R+1)(R^2+3R+1),
+\end{align*}
+proving $\max(|I_{\bfe_0}(R)|, |I_{\bfs_a}(R)|) \ge 3E/7$ for all $R > 1$ with unique equality at $R^2 - 3R + 1 = 0$, i.e.\ $R_* = \varphi^2$.
+
+\textbf{Part (b).} Setting $u := R^2 > 1$, the $5$ orbits of $K=3$ have exact squared moduli $N_j(u) E^2 / (u^3+1)^2$:
+\[
+  N_1 = u(u^2+1)^2 \;(\bfe_0), \quad N_2 = u^6 - 6u^5 + 12u^4 - 10u^3 + 12u^2 - 6u + 1 \;(\bfe_0-\bfe_1),
+\]
+$N_3 = 4u(u^2-3u+1)^2$ for $(-1,-1,1)$, $N_4 = u^2(u+1)^2$ for $(-1,-1,0)$, and $N_5 = 4u^3$ for $(-1,-1,-1)$. Notice $N_1(u) - N_2(u) = -(u-1)^2(u^4 - 5u^3 + u^2 - 5u + 1)$, whose unique root $u_* > 1$ satisfies $u_* + u_*^{-1} = (5+\sqrt{29})/2$ ($u_* \approx 4.9923$). Since $|I_{\bfe_0}|^2/E^2 = v^2/((v+2)(v-1)^2)$ with $v = u_* + u_*^{-1}$, substituting $v^2 = 5v+1$ verifies $325 y^2 - 74y + 1 = 0$ with $y = (37+6\sqrt{29})/325$ (Lean~4 \texttt{thm17}). Setting $u = 1+t$ ($t > 0$) gives $N_1 - N_4 = t^2(t^3+4t^2+6t+3) > 0$, $N_1 - N_5 = t^2(t^3+5t^2+8t+4) > 0$, and $N_1 - N_3 = 3u(u-1)^2(-u^2+6u-1) > 0$ on $u \in (1, 3+2\sqrt{2})$. Since $5 < 3+2\sqrt{2}$, this gives $N_1 > N_3, N_4, N_5$ on $(1, 5]$, covering $(1, u_*]$ directly and $(u_*, 5]$ via $N_2 > N_1$ on $(u_*, 5]$; setting $u = 5+s$ ($s \ge 0$) covers $[5, \infty)$ via positive-coefficient polynomials $N_2 - N_j$ in $s$ (positivity of the shifted polynomials is verified in Lean~4 \texttt{thm18}, while exact polynomial difference identities across all orbits are verified in Certificate~\texttt{C13}). Because $N_1$ is strictly decreasing and $N_2$ strictly increasing for $u > 1$, $R_*$ is the unique global maximizer.
+
+\textbf{Part (c).} The polynomial $p_4(R)$ factors as $(R+1)^2(R^3-2R^2+R-1)(R^3-R^2+2R-1)$ (Lean~4 \texttt{thm19}), so $R_0 = \rho^2$ satisfies $u_0 = R_0^2 \in (3, 3.1)$. Expressing all $11$ squared-modulus numerators $M_j(u)$ of the $12$ $D_4\times\ZZ_2$ orbits (recall $(-1,-1,0,0)$ and $(-1,0,-1,0)$ collapse by Theorem~\ref{thm:uniform}), exact M\"obius transformation $u = (1 + \frac{31}{10}t)/(1+t)$ yields nonnegative coefficients with strictly positive higher-degree terms ($t^0 = t^1 = 0$ from the double root at $u=1$ and $t^2,\dots,t^8 > 0$) for $(1+t)^8(M_{\bfe_0}(u) - M_j(u))$ on $u \in (1, 3.1]$, while shifting $u = 3 + s$ ($s \ge 0$) yields nonnegative coefficients with strictly positive constant term $s^0 > 0$ (and $s^8 = 0$ when leading $u^8$ terms cancel) for $M_{\bfs_a}(3+s) - M_j(3+s)$ across every non-dominant orbit (Lean~4 \texttt{thm19} certifies the $p_4$ factorization and shifted positivity for \texttt{100m} and \texttt{110m}, while Certificate~\texttt{C14} verifies all $11$ orbit polynomials and M\"obius/shifted coefficients).
+
+\textbf{Part (d).} Reflection $f \in D_K$ conjugates the zeros and hence coefficients, giving $I_{f\bfs}(R) = I_{\bfs}(R)^*$. Thus $\sigma\bfs = \bfs$ implies $I_{\bfs}(R) = I_{\bfs}(R)^* \in \RR$. By contrast, $\sigma\bfs = -\bfs$ gives $I_{\sigma\bfs} = I_{-\bfs} = I_{\bfs}^*$ with no reality constraint. Applying~\eqref{eq:gen-res} at $K=4$, $\bfs = (-1,0,0,1)$ yields $\ImPart I_{\bfs}(R)/E = -(R^2-1)^2(R^4-1)/(R^8+1) < 0$ (Lean~4 \texttt{thm10}, \texttt{thm20}; Certificate \texttt{C15}), while~\eqref{eq:dipole-exact} at $K=3, m=1$ gives $\RePart I_{\bfe_0-\bfe_1}(R) \to E\cos(2\pi/3) = -E/2$ as $R \to \infty$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_global_minimax_and_phase_separation.png}
+  \caption{(a)~Unconditional global phase-invariant $d_{\min}^2(R)/E$ across all $D_K \times \ZZ_2$ orbits for $K=2,3,4$, peaking at $R_* = \varphi^2$ ($d_{\min}^2 = 8/7$), $R_* \approx 2.234$ ($d_{\min}^2 \approx 1.076$), and $R_0 = \rho^2 \approx 1.755$ ($d_{\min}^2 \approx 0.834$). (b)~Separation between unphased $2(1-\RePart I_{\bfs})/E$ and phase-invariant $2(1-|I_{\bfs}|)/E$ on anti-palindromic $(-1,0,0,1)$ ($>7.96\times$ gap at $R=4$) versus palindromic $(-1,0,1,0)$ ($\ImPart I = 0$).}
+  \label{fig:thm4}
+\end{figure}
+
+\section{Verification, Formalization Scope, and Artifact Integrity}\label{sec:verify}
+
+All algebraic identities, integer-cleared brackets, cyclotomic ring norms, and shifted dominance certificates are independently verified in two layers, summarized in Table~\ref{tab:artifacts}, and archived publicly at \url{https://github.com/lluiseriksson/paper148-huffman-distance-barriers} (tag \texttt{v1.0.0}).
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between manuscript theorems, Lean~4.36.0 proofs (\texttt{lean/} module), and zero-float SHA-256 certificates (\texttt{verification/} module).}
+\label{tab:artifacts}
+\small
+\begin{tabular}{@{}lllp{6.8cm}@{}}
+\toprule
+Result & Lean~4 Theorems & Certificates & Scope Machine-Checked \\
+\midrule
+Theorem~\ref{thm:dipole} & \texttt{thm01}--\texttt{thm05} & \texttt{C01}--\texttt{C05} & $A+B$, $AB$ positivity, $K=14/16$ brackets, $K\in[2,32]$ \& $K\ge 34$ \\
+Theorem~\ref{thm:uniform} & \texttt{thm06}--\texttt{thm10} & \texttt{C06}--\texttt{C08} & $K=4$ collapse, coeff.\ collapse, $K=6$ $\ZZ[\omega_6]$ collision, counts \\
+Theorem~\ref{thm:oddK} & \texttt{thm11}--\texttt{thm15} & \texttt{C09}--\texttt{C11} & $\gcd(m,K)p_{\min}\le K$, prime $m_0=1$, $K=3,5,7,9$ $\ZZ[\omega_K]$ norms \\
+Theorem~\ref{thm:minimax} & \texttt{thm16}--\texttt{thm20} & \texttt{C12}--\texttt{C16} & $K=2,3,4$ dominance polynomials, $R=2,4$ metric separation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest Formalization Scope.}
+The Lean~4 module \texttt{lean/\allowbreak Huffman}\allowbreak\texttt{Distance}\allowbreak\texttt{Barriers.lean} uses pure Lean~4.36.0 core with no external imports, no \texttt{sorry}, \texttt{grind}, \texttt{native\_decide}, or \texttt{Classical.choice}, and zero compiler warnings (\texttt{-Dwarning}\allowbreak\texttt{AsError=true}). The Python verifier \texttt{verification/\allowbreak verify\_\allowbreak huffman\_\allowbreak distances.py} passes a built-in AST self-audit with zero floating-point literals, calls, or math libraries, operating solely in exact $\QQ$ (\texttt{Fraction}) and cyclotomic fields $\QQ[X]/(\Phi_K(X))$, emitting 16 deterministic certificates (\texttt{MANIFEST SHA-256}: \manifestsha) and passing all 69 checks in \texttt{tests/\allowbreak test\_\allowbreak adversarial.py}. The analytic Cauchy contour integrals on $|z|=1$, irreducibility of $\Phi_q(X)$ over $\QQ$, and the $K \to \infty$ limiting profile $2\pi\tanh(\pi)$ are established by classical proofs in Sections~\ref{sec:thm1}--\ref{sec:thm4}, while all finite algebraic, rational, cyclotomic, and polynomial dominance steps are machine-checked.
+
+\section{Conclusion}\label{sec:conclusion}
+
+By replacing finite-point DFT summation with exact unit-circle residue calculus and cyclotomic Galois theory, we have resolved the open structural questions raised by Huggins, \c{S}ahin, and Erkip~\cite{Huggins2026HuffmanDistances}: (i)~precisely locating the $K=16$ phase transition where adjacent dipoles break the even-$K$ crossover conjecture and establishing an unconditional $O(1/K)$ minimax distance ceiling; (ii)~collapsing all $2(2^K-1)$ nonzero uniform-sign flip patterns onto $K$ Hamming-weight rational curves (or $K+1$ curves including $w=0$); (iii)~resolving the odd-$K$ large-$R$ decay dichotomy between $\Theta_K(R^{-2K/p_{\min}(K)})$ for composite $K$ and $\Theta_p(R^{-2})$ with $O(p^{-4}R^{-2})$ twin-dipole suppression for odd primes; and (iv)~certifying unconditional global minimax radii for $K=2,3,4$ alongside metric separations induced by complex anti-palindromic correlations.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
